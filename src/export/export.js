@@ -12,6 +12,7 @@ import { toBlob } from 'html-to-image';
 import JSZip from 'jszip';
 import { jsPDF } from 'jspdf';
 import { buildElementDiv } from '@/canvas/canvas.js';
+import { exportHtml } from '@/export/html-export.js';
 import { dom } from '@/core/dom.js';
 import { EXPORT_QUALITY_PRESETS, DEFAULT_EXPORT_QUALITY } from '@/core/constants.js';
 import { getCanvasSize, getPages } from '@/core/state.js';
@@ -173,6 +174,14 @@ async function exportPdf() {
     pdf.save(`design-${Date.now()}.pdf`);
 }
 
+/** Export the design as a standalone HTML file (inline CSS + a style tag). */
+async function exportHtmlFile() {
+    // Offered per page, like the PDF/ZIP paths: serialize every page so a
+    // multi-page design lands in one document. The CSS delivery mode is
+    // whatever the selector in the Export menu currently shows.
+    exportHtml(getPages(), dom.exportCssMode.value);
+}
+
 async function runExport(action) {
     if (busy) return;
     setMenuOpen(false);
@@ -183,6 +192,7 @@ async function runExport(action) {
             case 'all': await exportAllImages(); break;
             case 'zip': await exportZip(); break;
             case 'pdf': await exportPdf(); break;
+            case 'html': await exportHtmlFile(); break;
         }
     } catch (err) {
         console.error('Export failed:', err);

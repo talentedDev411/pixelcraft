@@ -11,6 +11,7 @@ export const dom = {
     exportMenuItems: Array.from(document.querySelectorAll('.export-menu-item')),
     exportQualityRow: document.getElementById('exportQualityRow'),
     exportQualityBtns: Array.from(document.querySelectorAll('.export-quality-btn')),
+    exportCssMode: document.getElementById('exportCssMode'),
 
     // Toolbox
     addTextTool: document.getElementById('addTextTool'),
